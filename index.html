@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conectaí</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#6ee7b7; --accent-2:#60a5fa; --glass: rgba(255,255,255,0.04);
+      --radius:12px; --maxw:1100px; --gap:16px; --shadow: 0 6px 18px rgba(2,6,23,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071021 0%, #07182b 60%);color:#e6eef6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .app{width:100%;max-width:var(--maxw);}
+
+    header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#012;box-shadow:0 6px 20px rgba(99,102,241,0.12)}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:var(--gap)}
+
+    nav.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    nav .menu{display:flex;flex-direction:column;gap:8px}
+    .menu button{background:transparent;border:0;padding:10px 12px;text-align:left;color:var(--muted);border-radius:10px;cursor:pointer;font-weight:600}
+    .menu button.active{background:linear-gradient(90deg, rgba(110,231,183,0.08), rgba(96,165,250,0.06));color:var(--accent);}
+    .search{margin-top:10px}
+    .search input{width:100%;padding:10px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:var(--muted);outline:none}
+
+    main .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);}
+
+    /* Home */
+    .grid-home{display:grid;grid-template-columns:1fr 360px;gap:16px}
+    .welcome{padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02))}
+    .cards{display:flex;gap:12px;margin-top:12px}
+    .mini{flex:1;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)}
+
+    /* Ask (chat) */
+    .chat-wrap{display:flex;flex-direction:column;height:70vh}
+    .messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+    .msg{max-width:70%;padding:10px;border-radius:12px;line-height:1.3}
+    .msg.me{align-self:flex-end;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#032}
+    .msg.them{align-self:flex-start;background:rgba(255,255,255,0.03);color:var(--muted)}
+    .composer{display:flex;gap:8px;padding-top:10px}
+    .composer input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn.primary{background:var(--accent);color:#022}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    /* Directory */
+    .list{display:grid;gap:10px}
+    .person{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer}
+    .avatar{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .meta small{color:var(--muted)}
+
+    /* Profile panel */
+    .profile{display:flex;gap:12px;align-items:center}
+    .profile .info{flex:1}
+
+    footer{margin-top:14px;color:var(--muted);font-size:13px}
+
+    @media (max-width:900px){
+      .layout{grid-template-columns:1fr;}
+      .grid-home{grid-template-columns:1fr}
+      nav.card{order:2}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">CS</div>
+        <div>
+          <h1>Conectaí</h1>
+          <p class="lead">Conecte dúvidas de funcionários com especialistas da empresa</p>
+        </div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <div style="text-align:right">
+          <div style="font-weight:700">Olá, João</div>
+          <div style="font-size:12px;color:var(--muted)">Suporte · Suporte Técnico</div>
+        </div>
+        <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#f97316,#f43f5e);display:flex;align-items:center;justify-content:center;font-weight:700">J</div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="card" id="sidebar">
+        <div class="menu">
+          <button data-route="home" class="active">Painel</button>
+          <button data-route="ask">Perguntas</button>
+          <button data-route="profile">Meu Perfil</button>
+        </div>
+      </nav>
+
+      <main>
+        <!-- Home -->
+        <section id="page-home" class="card">
+          <div class="grid-home">
+            <div>
+              <div class="welcome">
+                <h2>Bem-vindo ao Conectaí</h2>
+                <p class="lead">Pergunte algo, conecte-se com colegas e encontre respostas rapidamente.</p>
+                <div class="cards">
+                  <div class="mini">
+                    <div style="font-weight:700">Dúvidas recentes</div>
+                    <div style="color:var(--muted);font-size:13px;margin-top:8px" id="recentQs">—</div>
+                  </div>
+                  <div class="mini">
+                    <div style="font-weight:700">Especialistas online</div>
+                    <div style="color:var(--muted);font-size:13px;margin-top:8px" id="onlineCnt">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:12px">
+                <div class="card">
+                  <h3>Atalhos</h3>
+                  <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+                    <button class="btn ghost" data-route="ask">Nova pergunta</button>
+                    <button class="btn ghost" data-route="directory">Ver especialistas</button>
+                    <button class="btn ghost" onclick="seedExample()">Exemplo automático</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card">
+                <h3>Resumo rápido</h3>
+                <div style="margin-top:8px;color:var(--muted)">
+                  <div>Tempo médio de resposta: <strong id="avgResp">—</strong></div>
+                  <div style="margin-top:6px">Perguntas sem resposta: <strong id="openQs">—</strong></div>
+                  <div style="margin-top:6px">Categorias principais: <strong id="cats">—</strong></div>
+                </div>
+              </div>
+
+              <div style="margin-top:12px" class="card">
+                <h4>Atividades recentes</h4>
+                <div id="activity" style="margin-top:8px;color:var(--muted);font-size:13px">—</div>
+              </div>
+            </div>
+          </div>
+          <footer>Protótipo responsivo — use os botões do menu ou o campo de busca.</footer>
+        </section>
+
+        <!-- Ask (Chat) -->
+        <section id="page-ask" class="card" style="display:none">
+          <div style="display:flex;gap:12px;margin-bottom:10px;align-items:center">
+            <div style="font-weight:700">Perguntas</div>
+          </div>
+
+          <div class="chat-wrap card">
+            <div class="messages" id="messages"></div>
+            <div class="composer">
+              <input id="msgIn" placeholder="Descreva sua dúvida... (ex: erro ao gerar relatório)" />
+              <button class="btn primary" id="sendBtn">Enviar</button>
+              <button class="btn ghost" id="suggestBtn">Sugestões</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Directory -->
+        <section id="page-directory" class="card" style="display:none">
+          <h3>Diretório de especialistas</h3>
+          <div class="list" id="peopleList" style="margin-top:12px"></div>
+        </section>
+
+        <!-- Profile -->
+        <section id="page-profile" class="card" style="display:none">
+          <div class="profile">
+            <div class="avatar" style="width:84px;height:84px;border-radius:14px;font-size:26px">J</div>
+            <div class="info">
+              <div style="font-weight:700">João Silva</div>
+              <div style="color:var(--muted);font-size:13px">Suporte Técnico — TI</div>
+              <div style="margin-top:10px;color:var(--muted)">Bio: Ajudo com integrações e problemas de infraestrutura.</div>
+            </div>
+            <div>
+              <div style="font-size:13px;color:var(--muted)">Respostas: <strong id="respCount">0</strong></div>
+              <div style="font-size:13px;color:var(--muted)">Tempo médio: <strong id="respTime">—</strong></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Minhas perguntas</h4>
+            <div id="myQs" style="color:var(--muted);margin-top:8px">—</div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+<script>
+  // --- Dados estáticos (simulam um backend) ---
+  const USERS = [
+    {id:1,name:'Ana Pereira',role:'Coordenadora de Produto',topics:['produto','requisitos','roadmap'],bio:'Foca em entregas e priorização.'},
+    {id:2,name:'Carlos Mendes',role:'Engenheiro Backend',topics:['api','integração','performance'],bio:'Gosta de resolver bugs complexos.'},
+    {id:3,name:'Beatriz Costa',role:'Analista de Dados',topics:['relatórios','sql','dashboard'],bio:'Especialista em dados e visualizações.'},
+    {id:4,name:'Diego Ramos',role:'Suporte Técnico',topics:['infra','deploy','rede'],bio:'Cuida da infraestrutura e deploys.'},
+    {id:5,name:'Fernanda Silva',role:'RH',topics:['contratação','benefícios'],bio:'Gerencia o ciclo do colaborador.'}
+  ];
+
+  const SAMPLE_QS = [
+    {id:1,from:'Lucas',to:2,title:'Erro 500 na integração do pagamento',body:'Ao tentar processar um pagamento recebo erro 500. Logs mostram Timeout',answers:[{by:2,text:'Provavelmente time out na API externa, verificar retry e timeouts.'}],created:Date.now()-1000*60*60*24},
+    {id:2,from:'Mariana',to:null,title:'Como gerar relatório X?',body:'Preciso gerar relatório X com filtros por data e cliente',answers:[],created:Date.now()-1000*60*60*2}
+  ];
+
+  // estado local
+  let state = {
+    route:'home',
+    messages: JSON.parse(localStorage.getItem('proto_msgs')||'[]'),
+    questions: JSON.parse(localStorage.getItem('proto_qs')||'[]') || SAMPLE_QS
+  };
+
+  // Inicialização
+  function init(){
+    // sidebar
+    document.querySelectorAll('#sidebar .menu button').forEach(b=>{
+      b.addEventListener('click',()=>navigate(b.dataset.route));
+    });
+    document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',e=>navigate(e.currentTarget.dataset.route)));
+
+    document.getElementById('sendBtn').addEventListener('click',sendMessage);
+    document.getElementById('suggestBtn').addEventListener('click',suggestAnswers);
+
+    // preencher select de destinatários
+
+    // popular diretório
+    renderDirectory();
+    renderHomeStats();
+
+    // mensagens (simuladas)
+    if(state.messages.length===0){
+      state.messages = [
+        {from:'Beatriz',text:'Alguém sabe como puxar os dados do dashboard?'},
+        {from:'João',text:'Já tentou filtrar por período mês atual?'},
+      ];
+    }
+    renderMessages();
+
+    // route
+    navigate(getHashRoute()||'home');
+    window.addEventListener('hashchange',()=>navigate(getHashRoute()));
+  }
+
+  function getHashRoute(){return location.hash.replace('#','')}
+
+  function navigate(route){
+    state.route = route;
+    document.querySelectorAll('#sidebar .menu button')
+      .forEach(b=>b.classList.toggle('active', b.dataset.route===route));
+    ['home','ask','directory','profile']
+      .forEach(r=>document.getElementById('page-'+r).style.display = (r===route?'block':'none'));
+    location.hash = '#'+route;
+  }
+
+  // --- Home stats ---
+  function renderHomeStats(){
+    const recent = state.questions.slice(0,3).map(q=>`• ${q.title} — ${q.from}`).join('<br/>')||'Nenhuma pergunta recente.';
+    document.getElementById('recentQs').innerHTML = recent;
+    const online = USERS.length; document.getElementById('onlineCnt').textContent = online+' online';
+    document.getElementById('avgResp').textContent = '≈ 2h 14m';
+    document.getElementById('openQs').textContent = state.questions.filter(q=>q.answers.length===0).length;
+    document.getElementById('cats').textContent = Array.from(new Set(USERS.flatMap(u=>u.topics))).slice(0,3).join(', ');
+    document.getElementById('activity').innerText = state.questions.slice(0,4).map(q=>`${q.from} perguntou: ${q.title}`).join('\n')||'—';
+  }
+
+  // --- Directory ---
+  function renderDirectory(filter){
+    const wrap = document.getElementById('peopleList'); wrap.innerHTML='';
+    (USERS.filter(u=>!filter || (u.name+u.role+u.topics.join(' ')).toLowerCase().includes(filter.toLowerCase()))).forEach(u=>{
+      const div = document.createElement('div'); div.className='person';
+      div.innerHTML = `<div class='avatar'>${u.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div><div class='meta'><div style="font-weight:700">${u.name}</div><small>${u.role} • ${u.topics.join(', ')}</small></div>`;
+      div.addEventListener('click',()=>openProfile(u.id));
+      wrap.appendChild(div);
+    });
+  }
+
+  function openProfile(id){
+    const user = USERS.find(u=>u.id==id);
+    if(!user) return;
+    navigate('profile');
+    document.querySelector('#page-profile .avatar').textContent = user.name.split(' ').map(n=>n[0]).slice(0,2).join('');
+    document.querySelector('#page-profile .info div:first-child').textContent = user.name;
+    document.querySelector('#page-profile .info div:nth-child(2)').textContent = user.role+' — '+user.topics.join(', ');
+    document.querySelector('#page-profile .info div:nth-child(3)').textContent = 'Bio: '+user.bio;
+    document.getElementById('respCount').textContent = Math.floor(Math.random()*50);
+    document.getElementById('respTime').textContent = Math.floor(Math.random()*5)+ 'h';
+    document.getElementById('myQs').innerText = state.questions.filter(q=>q.to==id).map(q=>q.title).join('\n')||'Nenhuma pergunta enviada para este especialista.';
+  }
+
+  // --- Chat ---
+  function renderMessages(){
+    const wrap = document.getElementById('messages'); wrap.innerHTML='';
+    state.messages.forEach(m=>{
+      const div = document.createElement('div'); div.className='msg '+(m.from==='João'?'me':'them');
+      div.textContent = `${m.from}: ${m.text}`;
+      wrap.appendChild(div);
+    });
+    wrap.scrollTop = wrap.scrollHeight;
+  }
+
+  function sendMessage(){
+    const inpt = document.getElementById('msgIn');
+    const text = inpt.value.trim();
+    if(!text) return;
+
+    // --- MODIFICAÇÃO: escolher usuário aleatório ---
+    const toUser = USERS[Math.floor(Math.random() * USERS.length)];
+    const to = toUser.id;
+    // ------------------------------------------------
+
+    const isQuestion = text.length>20 || text.includes('?');
+    if(isQuestion){
+      const q = {
+        id:Date.now(),
+        from:'João',
+        to,
+        title:text.slice(0,60),
+        body:text,
+        answers:[],
+        created:Date.now()
+      };
+      state.questions.unshift(q);
+      localStorage.setItem('proto_qs', JSON.stringify(state.questions));
+      renderHomeStats();
+    }
+
+    state.messages.push({from:'João',text});
+    setTimeout(()=>simulateAnswer(text,to),700);
+    localStorage.setItem('proto_msgs', JSON.stringify(state.messages));
+    inpt.value='';
+    renderMessages();
+  }
+
+  function simulateAnswer(text,to){
+    const kw = text.toLowerCase();
+    const match = USERS.find(u=>u.topics.some(t=>kw.includes(t)));
+
+    if(to){
+      const u = USERS.find(x=>x.id===to);
+      pushAnswer(u.name, `Olá! Vou verificar e respondo em seguida. (simulado)`);
+    } else if(match){
+      pushAnswer(match.name, `Oi, me parece relacionado a ${match.topics[0]}. Sugiro checar X e Y. (resposta automática)`);
+    } else {
+      pushAnswer('Comunidade', 'Alguém já passou por isso? (ping)');
+    }
+    renderHomeStats();
+  }
+
+  function pushAnswer(by,text){
+    state.messages.push({from:by,text});
+    const q = state.questions.find(q=>q.title && text.toLowerCase().includes(q.title.slice(0,8).toLowerCase()));
+    if(q) q.answers.push({by,text});
+    localStorage.setItem('proto_msgs', JSON.stringify(state.messages));
+    localStorage.setItem('proto_qs', JSON.stringify(state.questions));
+    renderMessages();
+    renderDirectory();
+  }
+
+  function suggestAnswers(){
+    const text = document.getElementById('msgIn').value.toLowerCase();
+    if(!text){alert('Escreva parte da sua dúvida primeiro.');return}
+    const hints = state.questions.filter(q=>q.title.toLowerCase().includes(text) || q.body.toLowerCase().includes(text));
+    if(hints.length){
+      alert('Sugestões encontradas:\n' + hints.map(h=>h.title+' — de '+h.from).join('\n'));
+    } else {
+      alert('Nenhuma sugestão encontrada — tente palavras diferentes (ex: erro, relatório, deploy)');
+    }
+  }
+
+  function onSearch(e){
+    const q = e.target.value;
+    renderDirectory(q);
+    if(q && q.length>2) navigate('directory');
+  }
+
+  function seedExample(){
+    const texts = [
+      'Erro 500 ao chamar /payments',
+      'Como criar relatório por cliente?',
+      'Deploy falhou com timeout',
+      'Consulta SQL muito lenta',
+    ];
+    const t = texts[Math.floor(Math.random()*texts.length)];
+    document.getElementById('msgIn').value = t; navigate('ask');
+  }
+
+  init();
+</script>
+
+</body>
+</html>
